@@ -34,7 +34,7 @@ export default function Layout() {
     return () => {
       mounted = false;
     };
-  }, [token]);
+  }, [token, logout, nav, setUser]);
 
   return (
     <div className="min-h-screen">

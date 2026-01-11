@@ -57,9 +57,9 @@ export default function DashboardPage() {
     return () => {
       ws.close();
     };
-  }, [token]);
+  }, [qc, token]);
 
-  const accounts = accountsQ.data ?? [];
+  const accounts = useMemo(() => accountsQ.data ?? [], [accountsQ.data]);
   const userAccounts = useMemo(() => accounts.filter((a: any) => !a.is_system), [accounts]);
 
   return (
